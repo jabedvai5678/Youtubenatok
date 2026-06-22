@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>বাংলা নাটক স্ট্রিমিং – DramaHub</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bangla&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --primary: #d32f2f;
+      --secondary: #ffd54f;
+      --dark: #1a1a1a;
+      --light: #f5f5f5;
+      --text: #333333;
+      --border: #e0e0e0;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: var(--light);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    /* HEADER */
+    header {
+      background: var(--dark);
+      color: white;
+      padding: 20px 0;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+
+    .header-content {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 20px;
+    }
+
+    .logo {
+      font-size: 1.8rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo span { color: var(--primary); }
+
+    .cta-header {
+      background: var(--primary);
+      color: white;
+      padding: 12px 24px;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: 700;
+      transition: all 0.3s;
+      border: none;
+      cursor: pointer;
+      font-size: 0.95rem;
+    }
+
+    .cta-header:hover {
+      background: #b71c1c;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(211,47,47,0.4);
+    }
+
+    /* HERO BANNER */
+    .hero {
+      background: linear-gradient(135deg, #d32f2f 0%, #b71c1c 100%);
+      color: white;
+      padding: 80px 20px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+      opacity: 0.3;
+      z-index: 1;
+    }
+
+    .hero-content {
+      max-width: 800px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.5rem, 8vw, 4rem);
+      font-weight: 800;
+      margin-bottom: 20px;
+      text-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    }
+
+    .hero p {
+      font-size: 1.1rem;
+      margin-bottom: 30px;
+      opacity: 0.95;
+      line-height: 1.8;
+    }
+
+    .hero-cta {
+      display: inline-flex;
+      gap: 15px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .btn {
+      padding: 14px 32px;
+      font-size: 1rem;
+      font-weight: 700;
+      border-radius: 6px;
+      text-decoration: none;
+      transition: all 0.3s;
+      border: none;
+      cursor: pointer;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .btn-primary {
+      background: white;
+      color: var(--primary);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 30px rgba(0,0,0,0.2);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: white;
+      border: 2px solid white;
+    }
+
+    .btn-secondary:hover {
+      background: white;
+      color: var(--primary);
+    }
+
+    /* FEATURED SECTION */
+    .featured {
+      max-width: 1200px;
+      margin: 60px auto;
+      padding: 0 20px;
+    }
+
+    .section-title {
+      font-size: 2rem;
+      font-weight: 800;
+      margin-bottom: 40px;
+      text-align: center;
+      position: relative;
+      display: inline-block;
+      width: 100%;
+    }
+
+    .section-title::after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 80px;
+      height: 4px;
+      background: var(--primary);
+      border-radius: 2px;
+    }
+
+    .drama-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 25px;
+      margin-top: 50px;
+    }
+
+    .drama-card {
+      background: white;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+      transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+      cursor: pointer;
+    }
+
+    .drama-card:hover {
+      transform: translateY(-12px);
+      box-shadow: 0 12px 35px rgba(211,47,47,0.25);
+    }
+
+    .drama-poster {
+      width: 100%;
+      height: 280px;
+      background: linear-gradient(135deg, #d32f2f, #ffd54f);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3rem;
+      color: white;
+      font-weight: 800;
+    }
+
+    .drama-info {
+      padding: 20px;
+    }
+
+    .drama-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: var(--text);
+    }
+
+    .drama-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.85rem;
+      color: #999;
+      margin-bottom: 12px;
+    }
+
+    .drama-rating {
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    .drama-desc {
+      font-size: 0.85rem;
+      color: #666;
+      line-height: 1.5;
+      margin-bottom: 12px;
+    }
+
+    .drama-watch {
+      display: inline-block;
+      width: 100%;
+      padding: 10px;
+      background: var(--primary);
+      color: white;
+      text-align: center;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: 700;
+      transition: all 0.3s;
+      border: none;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+
+    .drama-watch:hover {
+      background: #b71c1c;
+    }
+
+    /* STATS */
+    .stats {
+      background: var(--dark);
+      color: white;
+      padding: 60px 20px;
+      margin: 60px 0;
+    }
+
+    .stats-content {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 40px;
+      text-align: center;
+    }
+
+    .stat-item h3 {
+      font-size: 2.5rem;
+      color: var(--primary);
+      margin-bottom: 10px;
+    }
+
+    .stat-item p {
+      font-size: 1rem;
+      opacity: 0.8;
+    }
+
+    /* FEATURES */
+    .features {
+      max-width: 1200px;
+      margin: 60px auto;
+      padding: 0 20px;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 30px;
+      margin-top: 50px;
+    }
+
+    .feature {
+      background: white;
+      padding: 30px;
+      border-radius: 12px;
+      border-left: 4px solid var(--primary);
+      box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+      transition: all 0.3s;
+    }
+
+    .feature:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 8px 25px rgba(211,47,47,0.15);
+    }
+
+    .feature-icon {
+      font-size: 2.5rem;
+      margin-bottom: 15px;
+    }
+
+    .feature h3 {
+      font-size: 1.2rem;
+      margin-bottom: 10px;
+      color: var(--primary);
+    }
+
+    .feature p {
+      color: #666;
+      line-height: 1.7;
+    }
+
+    /* CTA SECTION */
+    .cta-section {
+      background: linear-gradient(135deg, #d32f2f 0%, #b71c1c 100%);
+      color: white;
+      padding: 60px 20px;
+      text-align: center;
+      margin: 60px 0 0;
+    }
+
+    .cta-section h2 {
+      font-size: 2.5rem;
+      margin-bottom: 20px;
+    }
+
+    .cta-section p {
+      font-size: 1.1rem;
+      margin-bottom: 30px;
+      opacity: 0.9;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    /* FOOTER */
+    footer {
+      background: var(--dark);
+      color: white;
+      padding: 40px 20px;
+      text-align: center;
+    }
+
+    .footer-content {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a {
+      color: white;
+      text-decoration: none;
+      font-size: 0.9rem;
+      transition: color 0.3s;
+    }
+
+    .footer-links a:hover {
+      color: var(--primary);
+    }
+
+    .footer-credit {
+      font-size: 0.85rem;
+      opacity: 0.7;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      .header-content {
+        flex-direction: column;
+        gap: 15px;
+      }
+
+      .hero {
+        padding: 50px 20px;
+      }
+
+      .hero h1 {
+        font-size: 2rem;
+      }
+
+      .hero p {
+        font-size: 1rem;
+      }
+
+      .drama-grid {
+        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+        gap: 15px;
+      }
+
+      .drama-poster {
+        height: 200px;
+        font-size: 2rem;
+      }
+
+      .section-title {
+        font-size: 1.5rem;
+      }
+
+      .btn {
+        padding: 12px 24px;
+        font-size: 0.9rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="header-content">
+    <div class="logo">
+      🎭 <span>DramaHub</span>
+    </div>
+    <a href="https://www.effectivecpmnetwork.com/kf0710w71?key=cd3163b7943e008e258a2489c1a395ca" class="cta-header">এখনই দেখুন</a>
+  </div>
+</header>
+
+<!-- HERO SECTION -->
+<section class="hero">
+  <div class="hero-content">
+    <h1>বাংলার সেরা নাটক এক জায়গায়</h1>
+    <p>ঐতিহ্যবাহী থেকে আধুনিক, কমেডি থেকে ড্রামা – হাজারো নাটক সম্পূর্ণ বিনামূল্যে স্ট্রিমিং করুন</p>
+    <div class="hero-cta">
+      <a href="https://www.effectivecpmnetwork.com/kf0710w71?key=cd3163b7943e008e258a2489c1a395ca" class="btn btn-primary">▶️ এখনই শুরু করুন</a>
+      <a href="#featured" class="btn btn-secondary">আরও জানুন</a>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURED DRAMAS -->
+<section class="featured" id="featured">
+  <h2 class="section-title">জনপ্রিয় নাটক</h2>
+  
+  <div class="drama-grid">
+    <div class="drama-card">
+      <div class="drama-poster">🎭</div>
+      <div class="drama-info">
+        <div class="drama-title">আমাদের প্রথম প্রেম</div>
+        <div class="drama-meta">
+          <span>২০২৩</span>
+          <span class="drama-rating">⭐ ৯.২</span>
+        </div>
+        <div class="drama-desc">একটি মর্মস্পর্শী প্রেমের গল্প যা হৃদয় স্পর্শ করে দেয়।</div>
+        <a href="https://www.effectivecpmnetwork.com/kf0710w71?key=cd3163b7943e008e258a2489c1a395ca" class="drama-watch">দেখুন</a>
+      </div>
+    </div>
+
+    <div class="drama-card">
+      <div class="drama-poster">🎬</div>
+      <div class="drama-info">
+        <div class="drama-title">নগর জীবনের গল্প</div>
+        <div class="drama-meta">
+          <span>২০২৪</span>
+          <span class="drama-rating">⭐ ৮.৯</span>
+        </div>
+        <div class="drama-desc">শহরের ব্যস্ত জীবনে মানুষের সম্পর্ক এবং স্বপ্ন।</div>
+        <a href="https://www.effectivecpmnetwork.com/kf0710w71?key=cd3163b7943e008e258a2489c1a395ca" class="drama-watch">দেখুন</a>
+      </div>
+    </div>
+
+    <div class="drama-card">
+      <div class="drama-poster">😂</div>
+      <div class="drama-info">
+        <div class="drama-title">হাসির ছোঁয়া</div>
+        <div class="drama-meta">
+          <span>২০২৩</span>
+          <span class="drama-rating">⭐ ৯.০</span>
+        </div>
+        <div class="drama-desc">একটি হালকা এবং মজার পারিবারিক নাটক।</div>
+        <a href="https://www.effectivecpmnetwork.com/kf0710w71?key=cd3163b7943e008e258a2489c1a395ca" class="drama-watch">দেখুন</a>
+      </div>
+    </div>
+
+    <div class="drama-card">
+      <div class="drama-poster">👨‍👩‍👧‍👦</div>
+      <div class="drama-info">
+        <div class="drama-title">পরিবারের বন্ধন</div>
+        <div class="drama-meta">
+          <span>২০২৪</span>
+          <span class="drama-rating">⭐ ৮.৭</span>
+        </div>
+        <div class="drama-desc">পরিবারের আবেগ এবং ভালোবাসার গল্প।</div>
+        <a href="https://www.effectivecpmnetwork.com/kf0710w71?key=cd3163b7943e008e258a2489c1a395ca" class="drama-watch">দেখুন</a>
+      </div>
+    </div>
+
+    <div class="drama-card">
+      <div class="drama-poster">💔</div>
+      <div class="drama-info">
+        <div class="drama-title">ভাঙা স্বপ্ন</div>
+        <div class="drama-meta">
+          <span>২০২৩</span>
+          <span class="drama-rating">⭐ ৯.১</span>
+        </div>
+        <div class="drama-desc">অসাধারণ অভিনয়ে সাজানো একটি ড্রামা।</div>
+        <a href="https://www.effectivecpmnetwork.com/kf0710w71?key=cd3163b7943e008e258a2489c1a395ca" class="drama-watch">দেখুন</a>
+      </div>
+    </div>
+
+    <div class="drama-card">
+      <div class="drama-poster">✨</div>
+      <div class="drama-info">
+        <div class="drama-title">নতুন শুরু</div>
+        <div class="drama-meta">
+          <span>২০২৪</span>
+          <span class="drama-rating">⭐ ৯.৩</span>
+        </div>
+        <div class="drama-desc">জীবনের নতুন দিগন্তের সন্ধানে এক যাত্রা।</div>
+        <a href="https://www.effectivecpmnetwork.com/kf0710w71?key=cd3163b7943e008e258a2489c1a395ca" class="drama-watch">দেখুন</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS SECTION -->
+<section class="stats">
+  <div class="stats-content">
+    <div class="stat-item">
+      <h3>৫০,০০০+</h3>
+      <p>নাটক ও সিরিজ</p>
+    </div>
+    <div class="stat-item">
+      <h3>১০০%</h3>
+      <p>বিনামূল্যে</p>
+    </div>
+    <div class="stat-item">
+      <h3>৯.৮/১০</h3>
+      <p>ব্যবহারকারী রেটিং</p>
+    </div>
+    <div class="stat-item">
+      <h3>২৪/৭</h3>
+      <p>গ্রাহক সেবা</p>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES SECTION -->
+<section class="features">
+  <h2 class="section-title">কেন DramaHub বেছে নেবেন?</h2>
+  
+  <div class="features-grid">
+    <div class="feature">
+      <div class="feature-icon">📺</div>
+      <h3>সর্বোচ্চ মানের ভিডিও</h3>
+      <p>4K HD এবং ক্রিস্টাল ক্লিয়ার সাউন্ড কোয়ালিটিতে নাটক উপভোগ করুন।</p>
+    </div>
+
+    <div class="feature">
+      <div class="feature-icon">🔓</div>
+      <h3>সম্পূর্ণ বিনামূল্যে</h3>
+      <p>কোনো সাবস্ক্রিপশন, কোনো বিজ্ঞাপন বাধা, শুধু নাটক উপভোগ করুন।</p>
+    </div>
+
+    <div class="feature">
+      <div class="feature-icon">📱</div>
+      <h3>সব ডিভাইসে দেখুন</h3>
+      <p>মোবাইল, ট্যাবলেট, কম্পিউটার – যেকোনো ডিভাইসে যেকোনো সময়।</p>
+    </div>
+
+    <div class="feature">
+      <div class="feature-icon">⚡</div>
+      <h3>দ্রুত স্ট্রিমিং</h3>
+      <p>বিশ্বমানের সার্ভার দিয়ে বাফারিং ছাড়াই দেখুন।</p>
+    </div>
+
+    <div class="feature">
+      <div class="feature-icon">🎯</div>
+      <h3>স্মার্ট সুপারিশ</h3>
+      <p>আপনার পছন্দ অনুযায়ী স্বয়ংক্রিয়ভাবে নাটক সুপারিশ পান।</p>
+    </div>
+
+    <div class="feature">
+      <div class="feature-icon">🔒</div>
+      <h3>সম্পূর্ণ নিরাপদ</h3>
+      <p>আপনার সকল তথ্য এনক্রিপ্টেড এবং সুরক্ষিত থাকে।</p>
+    </div>
+  </div>
+</section>
+
+<!-- CTA SECTION -->
+<section class="cta-section">
+  <h2>আজই শুরু করুন</h2>
+  <p>হাজারো বাংলা নাটক অপেক্ষা করছে আপনার জন্য। বিনামূল্যে সাইন আপ করুন এবং অবিরাম বিনোদন উপভোগ করুন।</p>
+  <a href="https://www.effectivecpmnetwork.com/kf0710w71?key=cd3163b7943e008e258a2489c1a395ca" class="btn btn-primary" style="display: inline-block;">▶️ এখনই শুরু করুন</a>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-content">
+    <div class="footer-links">
+      <a href="#privacy">গোপনীয়তা নীতি</a>
+      <a href="#terms">শর্তাবলী</a>
+      <a href="#contact">যোগাযোগ</a>
+      <a href="#about">আমাদের সম্পর্কে</a>
+    </div>
+    <div class="footer-credit">
+      © ২০২৫ DramaHub · সর্বস্বত্ব সংরক্ষিত
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
